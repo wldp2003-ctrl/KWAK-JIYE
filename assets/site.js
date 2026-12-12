@@ -40,7 +40,6 @@
     schedule: {t:'한국건설관리학회 공정관리 경진대회', p:[
       ['images/gallery/schedule/01.jpg','참가 확인증 · 2026년 11월 6일, 여수'],
       ['images/gallery/schedule/02.jpg','참가 명찰 · 공정관리 2팀'],
-      ['images/gallery/schedule/03.jpg','경진대회 진행 모습'],
       ['images/gallery/schedule/04.jpg','경진대회 진행 모습'],
       ['images/gallery/schedule/05.jpg','경진대회 진행 모습']]},
     road: {t:'제15회 도로경관디자인 대전 · 두 번 멈추는 휴게소', link:'projects/rest-area/', p:[

@@ -45,7 +45,7 @@ for key, title, body in re.findall(r"(\w+): \{t:'([^']*)'(?:, link:'[^']*')?, p:
     G[key] = {"t": title, "p": re.findall(r"\['([^']+)','([^']*)'\]", body)}
 
 # 하이라이트 카드: 대표 사진과 짧은 이름 (여기 없는 새 활동은 첫 사진과 활동 목록의 이름·설명을 그대로 씀)
-COVER = {"schedule": "images/gallery/schedule/03.jpg", "intern": "images/gallery/intern/02.jpg",
+COVER = {"schedule": "images/gallery/schedule/04.jpg", "intern": "images/gallery/intern/02.jpg",
          "council": "images/gallery/council/05.jpg"}
 def _n(g):
     return len(G[g]["p"]) if g in G else 0
