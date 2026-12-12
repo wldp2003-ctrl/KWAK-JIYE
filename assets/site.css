@@ -332,6 +332,16 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:8px}
   .pt .pic2{width:24px;height:24px}
 }
 
+/* ---------- 어두운 버전으로 가기 ---------- */
+.ver{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:#141416;
+  border:1px solid #141416;border-radius:999px;padding:5px 12px;white-space:nowrap;transition:background .2s,transform .2s}
+.ver::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5262e}
+.ver:hover{background:#2a2a2d;transform:translateY(-1px)}
+@media (max-width:820px){
+  .head .inner{position:relative}
+  .ver{position:absolute;right:14px;top:12px;font-size:12px;padding:4px 10px}
+}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:820px){
   :root{--head:100px}

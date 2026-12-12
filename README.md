@@ -30,6 +30,8 @@ site/
  ├─ assets/site.js      메뉴, 활동 분류, 사진 보기 창, 스크롤 효과
  ├─ images/profile.jpg  증명사진 (긴 변 800px, 사진 정보(EXIF) 제거)
  ├─ images/gallery/     활동 사진 (긴 변 1400px, EXIF 제거)
+ ├─ tools/build_v2.py   라이트 버전 → 어두운 버전(v2) 만들기
+ ├─ .github/workflows/  푸시하면 v2를 만들고 배포하는 설정
  └─ README.md           이 문서
 ```
 
@@ -96,6 +98,8 @@ gh api repos/<아이디>/<저장소이름>/pages
 - 저장소 이름이 `<아이디>.github.io`이면 주소는 `https://<아이디>.github.io/`
 - 다른 이름이면 주소는 `https://<아이디>.github.io/<저장소이름>/`
 
+> 지금 이 저장소는 Pages 배포 방식을 **GitHub Actions**로 바꿔 두었습니다(위 4)의 branch 방식 대신). 배포는 `.github/workflows/pages.yml`이 합니다.
+
 ### 수정한 내용 다시 올리기
 
 ```bash
@@ -107,7 +111,16 @@ git push
 
 올린 뒤 1~2분 정도 지나면 사이트에 반영됩니다. 바로 안 보이면 브라우저에서 새로고침(Ctrl+F5)을 해 보세요.
 
-## v2 (어두운 버전) 고치기
+## 내용 고치기 → 두 버전 모두 반영 (중요)
 
-v2 페이지는 기본 버전의 내용을 가져와 만든 결과물입니다. 내용을 바꿀 때는 기본 버전을 먼저 고친 뒤 v2를 다시 만들어야 같은 내용이 유지됩니다.
-v2만의 디자인은 `v2/assets/v2.css`, 움직임(글자 채움, 가로 줄 넘기기, 질문창 → 메일)은 `v2/assets/v2.js`에 있습니다.
+**라이트 버전(기본)만 고치면 됩니다.** 어두운 버전(`v2/`)은 직접 고치지 않습니다.
+
+1. 라이트 버전 파일을 고칩니다 (예: 활동 추가는 `activity/index.html`, 사진은 `images/gallery/` + `assets/site.js`의 `var G`).
+2. `site` 폴더에서 `python tools/build_v2.py` 를 실행하면 `v2/` 가 라이트 버전 내용으로 다시 만들어집니다.
+3. `git add .` → `git commit` → `git push`
+
+GitHub에 올리면 `.github/workflows/pages.yml` 이 같은 스크립트를 한 번 더 돌린 뒤 배포하므로, 2번을 빠뜨려도 사이트에는 두 버전이 모두 반영됩니다.
+(GitHub 웹에서 라이트 버전 파일을 직접 고쳐도 마찬가지입니다.)
+
+`tools/build_v2.py` 가 라이트 버전에서 가져오는 것: 소개 글·기본 정보, 관심 분야·역량·이력·활동 본문, 사진 있는 활동(하이라이트 카드), 프로젝트 목록 순서, 프로젝트 상세 페이지(어두운 색으로 바꿈).
+어두운 버전만의 디자인은 `v2/assets/v2.css`, 움직임은 `v2/assets/v2.js`, 흐르는 배경 그림은 `v2/img/wall/` 입니다.

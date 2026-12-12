@@ -40,6 +40,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .nav a:hover{color:var(--ink);background:var(--face)}.nav a.on{color:var(--ink);font-weight:700}
 .back{font-size:14px;font-weight:700;color:var(--ink);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);white-space:nowrap}
 .back:hover{border-color:var(--sub)}
+.head .inner:has(.dk){justify-content:flex-start}.head .inner:has(.dk) .nav{margin:0 auto}.head .inner:has(.dk) .brand{margin-right:auto}
+.back.dk{margin-left:-14px;background:#141416;border-color:#141416;color:#fff}.back.dk:hover{background:#2a2a2d}
+@media (max-width:640px){.back,.back.dk{font-size:13px;padding:5px 10px}.back.dk{margin-left:-16px}}
 .bic{width:18px;height:18px;margin-left:-4px}
 main{padding-top:var(--head)}
 section{padding:80px 0;border-top:1px solid var(--line);scroll-margin-top:var(--head)}
@@ -192,7 +195,7 @@ h1{background:linear-gradient(90deg,#fff 0 50%,#5b5b60 50% 100%);background-size
 <header class="head"><div class="inner">
   <a class="brand" href="../../" aria-label="곽지예 홈으로">KWAK JIYE</a>
   <nav class="nav" aria-label="이 페이지 목차"><a href="#overview">개요</a><a href="#problem">문제</a><a href="#idea">아이디어</a><a href="#mvp">실행 방안</a><a href="#next">한계</a></nav>
-  <a class="back" href="../">← 프로젝트</a><a class="back" href="../../../projects/osc-dmp/" style="margin-left:-16px">Light ver.</a>
+  <a class="back" href="../">← 프로젝트</a><a class="back dk" href="../../../projects/osc-dmp/">Light ver.</a>
 </div></header>
 <main>
   <section id="overview" class="first">
@@ -316,7 +319,7 @@ h1{background:linear-gradient(90deg,#fff 0 50%,#5b5b60 50% 100%);background-size
 <footer><div class="wrap">
   <div class="foot">
     <div><b>곽지예</b><p>현장을 이해하고 사람을 이끄는, 차세대 건설리더를 꿈꿉니다.</p></div>
-    <div class="lk"><a href="../../">소개</a><a href="../">프로젝트</a><a href="mailto:wldp2003@naver.com">wldp2003@naver.com</a></div>
+    <div class="lk"><a href="../../">소개</a><a href="../">프로젝트</a><a href="../../../projects/osc-dmp/">Light ver.</a><a href="mailto:wldp2003@naver.com">wldp2003@naver.com</a></div>
   </div>
   <p class="copy">© 2026 곽지예. All rights reserved.</p>
 </div></footer>
